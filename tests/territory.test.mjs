@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 import {municipalCode,coordinatesExtent,validSpanishCoordinate} from '../src/territory-data.ts';
-import {territoryLayers,sectionEditions,orthophotoEditions,orthophotoBases,canaryEditions,sectionVectorUrl,wmsTile,historicalImages,historicalImageTiles} from '../src/territory-config.ts';
+import {territoryLayers,sectionEditions,orthophotoEditions,orthophotoBases,orthophotoSelectorEditions,canaryEditions,sectionVectorUrl,wmsTile,historicalImages,historicalImageTiles,compareHistoricalBases} from '../src/territory-config.ts';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'));
 const index=read('datos/territorio/index.json'),manifest=read('datos/territorio/manifest.json');
 
@@ -61,10 +61,28 @@ test('orthophoto and Canary selectors use all relevant advertised WMS editions',
   const orthophoto=manifest.services.find(s=>s.id==='pnoa-historico').layers;
   const canary=manifest.services.find(s=>s.id==='comarca-canarias').layers;
   assert.deepEqual(orthophotoEditions.map(e=>e.id),orthophoto.map(layer=>layer.name));
-  assert.deepEqual(orthophotoBases.map(e=>e.id),orthophoto.filter(layer=>!['infoVuelos','infoExpeditasLIDAR'].includes(layer.name)).map(layer=>layer.name));
+  assert.deepEqual(new Set(orthophotoBases.map(e=>e.id)),new Set(orthophoto.filter(layer=>!['infoVuelos','infoExpeditasLIDAR'].includes(layer.name)).map(layer=>layer.name)));
   assert.deepEqual(canaryEditions.map(e=>e.id),canary.filter(layer=>!['WMS_CARTO_EST','ALJTUR2015','CME1','CME2'].includes(layer.name)).map(layer=>layer.name));
   const bierzo=read('datos/territorio/bierzo-boundaries.json');
   assert.equal(new Set(bierzo.boundaries.map(row=>row.code)).size,38);
+});
+
+test('historical selectors show the most recent dates first and keep both Serie B mosaics together',()=>{
+  const flights=[...orthophotoBases,...historicalImages.filter(image=>image.group==='Ortofotos históricas y vuelos')]
+    .sort(compareHistoricalBases);
+  assert.equal(flights[0].period.to,'2024');
+  assert.equal(flights.at(-1).period.to,'1927');
+  assert.ok(flights.every((item,i)=>i===0||Number(item.period.to)<=Number(flights[i-1].period.to)));
+  const ign=flights.findIndex(item=>item.id==='AMS_1956-1957');
+  const icgc=flights.findIndex(item=>item.id==='flight-icgc-americano-b');
+  assert.ok(ign>=0&&icgc>=0);
+  assert.equal(Math.abs(ign-icgc),1);
+  assert.match(flights[ign].name,/IGN/);
+  assert.match(flights[icgc].name,/Cataluña/);
+  const madrid=historicalImages.filter(image=>image.group==='Planos históricos de Madrid').sort(compareHistoricalBases);
+  assert.equal(madrid[0].period.to,'1960');
+  assert.equal(madrid.at(-1).period.to,'1622');
+  assert.deepEqual(new Set(orthophotoSelectorEditions.slice(-2).map(item=>item.id)),new Set(['infoVuelos','infoExpeditasLIDAR']));
 });
 
 test('historical bases resolve to imagery and keep their original coverage and source',()=>{

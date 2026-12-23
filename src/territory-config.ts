@@ -23,9 +23,30 @@ const biz=(layers:string):WmsProvider=>({id:'bizkaia',url:'https://geo.bizkaia.e
 const gip=(layers:string):WmsProvider=>({id:'gipuzkoa',url:'https://b5m.gipuzkoa.eus/inspire/wms/gipuzkoa_wms',layers,sourceId:'F179',credit:'Diputación Foral de Gipuzkoa · b5m',bounds:[-2.65,42.9,-1.7,43.45],queryable:true,infoFormat:'text/html'});
 const carto=(layers:string):WmsProvider=>({id:'cartociudad',url:'https://www.cartociudad.es/wms-inspire/direcciones-ccpp',layers,sourceId:'F007',credit:'CartoCiudad · IGN y colaboradores · CC BY 4.0',bounds:spain,queryable:true,infoFormat:'application/json'});
 export const orthophotoEditions=ignEditions.orthophoto;
-export const orthophotoBases=orthophotoEditions.filter(edition=>!['infoVuelos','infoExpeditasLIDAR'].includes(edition.id));
+export type HistoricalPeriod={from:string;to:string};
+const ignSerieB={
+  name:'Americano · Serie B · IGN (1956–1957)',
+  info:{
+    note:'Mosaico del IGN que reúne las ortofotos publicadas del vuelo de 1956 y 1957. La cobertura del ICGC para Cataluña se puede elegir en la entrada contigua.',
+    source:'https://centrodedescargas.cnig.es/CentroDescargas/ortofotos-ams-b',
+  },
+};
+export function compareHistoricalBases(
+  a:{name:string;period?:HistoricalPeriod},b:{name:string;period?:HistoricalPeriod},
+){
+  if(!a.period&&!b.period)return 0;
+  return Number(b.period?.to??0)-Number(a.period?.to??0)
+    ||Number(b.period?.from??0)-Number(a.period?.from??0)
+    ||a.name.localeCompare(b.name,'es');
+}
+export const orthophotoSelectorEditions=orthophotoEditions.map(edition=>{
+  const years=edition.name.match(/\b\d{4}\b/g);
+  const period=years?{from:years[0],to:years[years.length-1]}:undefined;
+  return {...edition,period,...(edition.id==='AMS_1956-1957'?ignSerieB:{})};
+}).sort(compareHistoricalBases);
+export const orthophotoBases=orthophotoSelectorEditions.filter(edition=>!['infoVuelos','infoExpeditasLIDAR'].includes(edition.id));
 type HistoricalImage={
-  id:string;name:string;group:string;sourceId:string;source:string;credit:string;license:string;period:{from:string;to:string};
+  id:string;name:string;group:string;sourceId:string;source:string;credit:string;license:string;period:HistoricalPeriod;
   coverage:string;note:string;bounds:[number,number,number,number];view:[number,number,number];maxzoom:number;minzoom?:number;dataFile?:string;
   raster:{type:'wms';url:string;layer:string}|{type:'tiles';url:string;scheme?:'tms'};sample:string;
 };

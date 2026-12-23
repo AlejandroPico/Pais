@@ -2,14 +2,15 @@ import * as maplibregl from 'maplibre-gl';
 import {type Map as AtlasMap,type ExpressionSpecification,type StyleSpecification} from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import {createIcons,Search,ChevronDown,ChevronRight,X,ArrowUpRight,MapPin,Mountain,Map,Play,Pause,Info,Download,Users,Waves,TrainFront,Route,Footprints,LocateFixed,Eye,SlidersHorizontal,ExternalLink,Database,ChartNoAxesCombined,Github,Wallet,BriefcaseBusiness,HeartHandshake,House,Factory,Landmark,FileCheck,GraduationCap,FlaskConical,HeartPulse,Wheat,Trees,CloudSun,Sailboat,Recycle,Zap,Wifi,Luggage,LibraryBig,Vote,Building2,Shield,Palette,Maximize,Minimize,Ellipsis,Check} from 'lucide';
+import {createIcons,Search,ChevronDown,ChevronRight,X,ArrowUpRight,MapPin,Mountain,Map,Play,Pause,Info,Download,Users,Waves,TrainFront,Route,Footprints,LocateFixed,Eye,SlidersHorizontal,ExternalLink,Database,ChartNoAxesCombined,Wallet,BriefcaseBusiness,HeartHandshake,House,Factory,Landmark,FileCheck,GraduationCap,FlaskConical,HeartPulse,Wheat,Trees,CloudSun,Sailboat,Recycle,Zap,Wifi,Luggage,LibraryBig,Vote,Building2,Shield,Palette,Maximize,Minimize,Ellipsis,Check} from 'lucide';
 import packageInfo from '../package.json';
+import {aboutContent} from './about';
 import {formatValue,labels,normalize,scales,units,valueFor,type Metric,type Population,type Properties} from './data';
 import {overlays} from './sources';
 import {categories} from './categories';
 import {TerritoryController} from './territory';
 import {DemographyController,type StatisticsKind} from './demography';
-import {territoryLayers,orthophotoBases,historicOrthophoto,wmsTile,historicalImages,historicalImageArchives,historicalImageTiles} from './territory-config';
+import {territoryLayers,orthophotoBases,historicOrthophoto,wmsTile,historicalImages,historicalImageArchives,historicalImageTiles,compareHistoricalBases,type HistoricalPeriod} from './territory-config';
 import {toAtlas,fromAtlas,projectFeature,projectCollection,ATLAS_BOUNDS,shiftedIds,displayRegion} from './atlas-coordinates';
 import {registerAtlasProtocol,atlasTileUrl,addShiftedLayer,addAtlasSeparation} from './atlas-geography';
 import {readTheme,solarTheme,themeOptions,type Theme} from './theme';
@@ -26,7 +27,7 @@ maplibregl.addProtocol('pais-ebro',async(params,abort)=>{
 });
 const $=<T extends HTMLElement=HTMLElement>(q:string)=>document.querySelector<T>(q)!;
 const icon=(name:string,cls='')=>`<i data-lucide="${name}" class="${cls}" aria-hidden="true"></i>`;
-const icons=()=>createIcons({icons:{Search,ChevronDown,ChevronRight,X,ArrowUpRight,MapPin,Mountain,Map,Play,Pause,Info,Download,Users,Waves,TrainFront,Route,Footprints,LocateFixed,Eye,SlidersHorizontal,ExternalLink,Database,ChartNoAxesCombined,Github,Wallet,BriefcaseBusiness,HeartHandshake,House,Factory,Landmark,FileCheck,GraduationCap,FlaskConical,HeartPulse,Wheat,Trees,CloudSun,Sailboat,Recycle,Zap,Wifi,Luggage,LibraryBig,Vote,Building2,Shield,Palette,Maximize,Minimize,Ellipsis,Check}});
+const icons=()=>createIcons({icons:{Search,ChevronDown,ChevronRight,X,ArrowUpRight,MapPin,Mountain,Map,Play,Pause,Info,Download,Users,Waves,TrainFront,Route,Footprints,LocateFixed,Eye,SlidersHorizontal,ExternalLink,Database,ChartNoAxesCombined,Wallet,BriefcaseBusiness,HeartHandshake,House,Factory,Landmark,FileCheck,GraduationCap,FlaskConical,HeartPulse,Wheat,Trees,CloudSun,Sailboat,Recycle,Zap,Wifi,Luggage,LibraryBig,Vote,Building2,Shield,Palette,Maximize,Minimize,Ellipsis,Check}});
 const esc=(s:unknown)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 type Geo=FeatureCollection<MultiPolygon,Properties>;
 let map:AtlasMap,maps:AtlasMap[]=[],geography:TerritoryController;
@@ -52,7 +53,7 @@ function wmts(path:string,layer:string,format:string){
   return path+'?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+layer+'&STYLE=default&FORMAT=image/'+format+'&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}';
 }
 type BaseMap={id:string;name:string;group:string;url?:string;maxzoom?:number;credit?:string;scheme?:'xyz'|'tms';
-  history?:(typeof historicalImages)[number]};
+  history?:(typeof historicalImages)[number];period?:HistoricalPeriod;info?:{note:string;source:string}};
 const streetService='https://www.ign.es/wmts/ign-base';
 const rasterService='https://www.ign.es/wmts/mapa-raster';
 const historicalService='https://www.ign.es/wmts/primera-edicion-mtn';
@@ -73,16 +74,16 @@ const baseMaps:BaseMap[]=[
   {id:'land-use',name:'Usos del suelo',group:'Ocupación del suelo',url:wmts(landService,'LU.ExistingLandUse','png')},
   {id:'neutral',name:'Silueta neutra',group:'Fondos del atlas'},
   {id:'outline',name:'Contorno',group:'Fondos del atlas'},
-  {id:'mtn50-history',name:'Primera edición MTN50',group:'Cartografía histórica',url:wmts(historicalService,'mtn50-edicion1','jpeg')},
-  {id:'mtn25-history',name:'Primera edición MTN25',group:'Cartografía histórica',url:wmts(historicalService,'mtn25-edicion1','jpeg')},
-  {id:'mtn50-drafts',name:'Minutas del MTN50',group:'Cartografía histórica',url:wmts(historicalService,'catastrones','jpeg')},
-  {id:'historical-plans',name:'Planimetrías (1870–1950)',group:'Cartografía histórica',url:wmts('https://www.ign.es/wmts/minutas-cartograficas','Minutas','png')},
+  {id:'mtn50-history',name:'Primera edición MTN50',group:'Cartografía histórica',period:{from:'1875',to:'1968'},url:wmts(historicalService,'mtn50-edicion1','jpeg')},
+  {id:'mtn25-history',name:'Primera edición MTN25',group:'Cartografía histórica',period:{from:'1975',to:'2003'},url:wmts(historicalService,'mtn25-edicion1','jpeg')},
+  {id:'mtn50-drafts',name:'Minutas del MTN50',group:'Cartografía histórica',period:{from:'1910',to:'1970'},url:wmts(historicalService,'catastrones','jpeg')},
+  {id:'historical-plans',name:'Planimetrías (1870–1950)',group:'Cartografía histórica',period:{from:'1870',to:'1950'},url:wmts('https://www.ign.es/wmts/minutas-cartograficas','Minutas','png')},
   ...historicalImages.map(history=>({
-    id:history.id,name:history.name,group:history.group,credit:history.credit,maxzoom:history.maxzoom,
+    id:history.id,name:history.name,group:history.group,credit:history.credit,maxzoom:history.maxzoom,period:history.period,
     ...historicalImageTiles(history),history,
   })),
   ...orthophotoBases.map(edition=>({
-    id:'flight-'+edition.id,name:edition.name,group:'Ortofotos históricas y vuelos',
+    id:'flight-'+edition.id,name:edition.name,group:'Ortofotos históricas y vuelos',period:edition.period,info:edition.info,
     url:wmsTile(historicOrthophoto(edition.id)),credit:historicOrthophoto(edition.id).credit,maxzoom:18,
   })),
 ];
@@ -143,23 +144,7 @@ async function showCatalog(category?:string,inventory?:string){
 }
 function about(){
   closeDrawer();
-  openModal(`
-    <div class="about-body">
-      <div class="about-brand">
-        <img src="${import.meta.env.BASE_URL}favicon.svg" alt="" width="72" height="72">
-        <div><h2 id="modal-title">El país</h2><span>Atlas abierto de España · versión ${packageInfo.version}</span></div>
-      </div>
-      <p class="about-intro">Explora España a través de su territorio y sus datos públicos.</p>
-      <div class="about-features">
-        <section><h3>Explora el territorio</h3><p>Recorre la península, Baleares, Canarias, Ceuta, Melilla y otros territorios. Alterna mapas base y busca municipios, comarcas y direcciones.</p></section>
-        <section><h3>Consulta y compara</h3><p>Combina capas, abre fichas territoriales y recorre los periodos disponibles. Descarga las series que te interesen y consulta su unidad y procedencia.</p></section>
-      </div>
-      <p class="about-credit">Un proyecto de <strong>Alejandro Pico</strong> en desarrollo, basado en datos oficiales.</p>
-    </div>
-    <footer class="about-links">
-      <a href="https://alejandropico.github.io/Portfolio/" target="_blank" rel="noopener">Porfolio ${icon('arrow-up-right')}</a>
-      <a href="https://github.com/AlejandroPico/Pais" target="_blank" rel="noopener">${icon('github')} Repositorio ${icon('arrow-up-right')}</a>
-    </footer>`,'about','Acerca de');
+  openModal(aboutContent(packageInfo.version,import.meta.env.BASE_URL),'about','Acerca de El país');
 }
 function seriesInfo(){openModal(`<h2 id="modal-title">Serie histórica</h2><p>${esc(population?.note||'Padrón municipal del INE.')}</p><ul><li>Tablas INE 2852 y 2853. Datos a 1 de enero, 1996–2021; no hay observación de 1997.</li><li>Los límites actuales no reconstruyen las fronteras históricas. La superficie y la densidad son aproximadas.</li><li>El cronograma modifica la estadística seleccionada. Cada mapa base o red conserva su propia fecha.</li></ul><a href="https://www.ine.es/jaxiT3/Tabla.htm?t=2852" target="_blank" rel="noopener">Consultar el origen ↗</a>`);}
 function download(name:string,content:string,type:string){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -182,12 +167,15 @@ function backgroundOptions(){
 function baseOptions(){
   const groups=[...new Set(baseMaps.map(item=>item.group))];
   return `<label class="base-picker">Mapa base<select id="base-select">${groups.map(group=>
-    `<optgroup label="${group}">${baseMaps.filter(item=>item.group===group).map(({id,name})=>
+    `<optgroup label="${group}">${baseMaps.filter(item=>item.group===group).sort(compareHistoricalBases).map(({id,name})=>
       `<option value="${esc(id)}" ${base===id?'selected':''}>${esc(name)}</option>`).join('')}</optgroup>`).join('')}</select></label><div id="base-history">${baseHistory()}</div>`;
 }
 function baseHistory(){
-  const image=baseMaps.find(item=>item.id===base)?.history;
-  return image?`<p class="data-note">${esc(image.note)} <a href="${esc(image.source)}" target="_blank" rel="noopener">Fuente oficial ↗</a></p><button class="text-button" data-historical-focus>Ir a la zona</button>`:'';
+  const item=baseMaps.find(item=>item.id===base);
+  const info=item?.history??item?.info;
+  if(!info)return '';
+  return `<p class="data-note">${esc(info.note)} <a href="${esc(info.source)}" target="_blank" rel="noopener">Fuente oficial ↗</a></p>${
+    item?.history?'<button class="text-button" data-historical-focus>Ir a la zona</button>':''}`;
 }
 function categoryPanel(id:string){const c=categories.find(c=>c.id===id)!;let html='';
   if(id==='F01')html=`<details class="submenu"><summary>Comunidades y provincias ${icon('chevron-right')}</summary>${
