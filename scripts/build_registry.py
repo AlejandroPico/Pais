@@ -238,6 +238,7 @@ def build():
                    'datos/catalogo/investigacion/datasets-catalogo-nacional.csv.gz', 'datos/catalogo/investigacion/datosgob-metadata.json.gz',
                    'datos/catalogo/investigacion/ine-catalog.json', 'registry/products.json', 'registry/reviews.json']
     if territory_path.exists():
+        input_paths.append('datos/territorio/historical-imagery.json')
         input_paths.extend(['registry/territory-products.json', 'registry/local-territory.json', 'registry/section-archives.json', 'registry/cnig-history.json', 'datos/territorio/manifest.json', 'datos/territorio/official-wms.json', 'datos/territorio/official-layers.json', 'datos/territorio/section-vectors.json', 'datos/territorio/index.json', 'datos/territorio/comarcas.geojson', 'datos/territorio/bierzo-boundaries.json', 'datos/territorio/municipal-changes.json', 'registry/ign-territory-editions.json', 'datos/territorio/country.geojson', 'datos/territorio/country-atlas.geojson', 'datos/territorio/sea-atlas.geojson', 'datos/territorio/islets-atlas.geojson'])
     if demography_path.exists():
         input_paths.extend(['registry/demography-tables.json','registry/demography-products.json','datos/poblacion/ine/index.json','datos/poblacion/ine/inventory.json','datos/territorio/nomenclator/index.json','datos/poblacion/intercensal/index.json'])

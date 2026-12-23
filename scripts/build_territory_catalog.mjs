@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import clipping from 'polygon-clipping';
-import {territoryLayers,sectionEditions,orthophotoEditions,historicOrthophoto,canaryEditions,canaryCartography,localCredit} from '../src/territory-config.ts';
+import {territoryLayers,sectionEditions,orthophotoEditions,historicOrthophoto,canaryEditions,canaryCartography,localCredit,historicalImages,historicalImageryRevision} from '../src/territory-config.ts';
 const root=new URL('../',import.meta.url);
 const read=p=>JSON.parse(fs.readFileSync(new URL(p,root),'utf8'));
 const revision='2026-11-14';
@@ -57,6 +57,18 @@ available.push({id:'territory:municipal-changes',title:'Cambios de municipios y 
   dataFile:'territorio/municipal-changes.json',mapAction:'municipal-changes',
   notes:'Ediciones oficiales consultables por año. Se conserva la estructura de cada publicación.'});
 const inventory=[];
+const historicalByService=new Map();
+for(const image of historicalImages){
+  const product={
+    id:'territory:'+image.id,title:image.name,sourceId:image.sourceId,categoryIds:['F01'],
+    status:'integrado',url:image.source,coverage:image.coverage,period:image.period,license:image.license,
+    notes:image.note,mode:'remote',mapAction:'base:'+image.id,links:{'Muestra verificada':image.sample},
+  };
+  available.push(product);
+  inventory.push({...product,id:'f01-historical-base:'+image.id,
+    review:{implementedProductId:product.id,updatedAt:historicalImageryRevision,reason:'Imagen verificada desde el origen del visor.'}});
+  if(image.raster.type==='wms')historicalByService.set(image.raster.url+'|'+image.raster.layer,product);
+}
 const implementedLayers=new Map();
 for(const layer of territoryLayers){
   const providers=layer.id==='historical-orthophoto'?orthophotoEditions.map(edition=>historicOrthophoto(edition.id)):layer.id==='canary-cartography'?canaryEditions.map(edition=>canaryCartography(edition.id)):layer.providers||[];
@@ -108,6 +120,7 @@ for(const service of directory.services){
   for(const layer of classified){
     const id=service.id+'-'+createHash('sha256').update(layer.name).digest('hex').slice(0,12);
     const productId='territory:directory:'+id;
+    const historical=historicalByService.get(service.url+'|'+layer.name);
     const label=labels[layer.group];
     const title=classified.length===1?service.title:layer.title;
     const mapAction='official-wms:'+id;
@@ -127,21 +140,24 @@ for(const service of directory.services){
         id:service.id,url:service.url,layers:layer.name,version:service.version,tileEndpoint:layer.tileEndpoint,requestCrs:layer.requestCrs,bounds:layer.bounds,sourceId:service.sourceId,
         credit:service.url.endsWith('/WMS_KARTOGRAFIA')?'Eusko Jaurlaritza / Gobierno Vasco':service.region+' · '+service.title,queryable:Boolean(!layer.tileEndpoint&&layer.queryable&&infoFormat),infoFormat,
       }});
-      available.push({...record,id:productId,status:'integrado',mapAction,mode:'remote',license:'Condiciones del organismo publicador',
-        notes:label+' · imagen oficial. Disponible a partir de zoom '+minzoom+'.'});
-      inventory.push({...record,id:'f01-directory:'+id,status:'integrado',mapAction,license:'Condiciones del organismo publicador',
-        notes:label+' · capa verificada mediante petición de mapa.',
+      if(!historical)available.push({...record,id:productId,status:'integrado',mapAction,
+        mode:'remote',license:'Condiciones del organismo publicador',notes:label+' · imagen oficial. Disponible a partir de zoom '+minzoom+'.'});
+      if(!historical)inventory.push({...record,id:'f01-directory:'+id,status:'integrado',
+        mapAction,license:'Condiciones del organismo publicador',notes:label+' · capa verificada mediante petición de mapa.',
         review:{implementedProductId:productId,updatedAt:revision,reason:'Petición GetMap verificada para esta capa y origen.'}});
-    }else{
+    }else if(!historical){
       inventory.push({...record,id:'f01-directory:'+id,status:'bloqueado',license:null,
         notes:layer.mapError||service.error||'La capa no anuncia PNG en EPSG:3857 con una extensión utilizable.'});
     }
+    if(historical)inventory.push({...record,id:'f01-directory:'+id,status:'integrado',mapAction:historical.mapAction,
+      license:historical.license,notes:historical.notes,
+      review:{implementedProductId:historical.id,updatedAt:historicalImageryRevision,reason:'Imagen disponible en el selector de mapa base.'}});
   }
 }
 fs.writeFileSync(new URL('datos/territorio/official-layers.json',root),JSON.stringify({revision,layers:officialLayers}));
 const activeCount=inventory.filter(product=>product.status==='integrado').length;
 const unresolved=inventory.filter(product=>!['integrado','no_procede'].includes(product.status)).length;
 console.log(`Inventario F01: ${activeCount} entradas disponibles; ${unresolved} requieren resolución.`);
-const result={schemaVersion:1,revision,available,inventory};
+const result={schemaVersion:1,revision:historicalImageryRevision,available,inventory};
 fs.writeFileSync(new URL('registry/territory-products.json',root),JSON.stringify(result,null,2)+'\n');
 console.log(`F01: ${available.length} products; ${inventory.length} service layers inventoried.`);

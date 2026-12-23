@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 import {municipalCode,coordinatesExtent,validSpanishCoordinate} from '../src/territory-data.ts';
-import {territoryLayers,sectionEditions,orthophotoEditions,canaryEditions,sectionVectorUrl,wmsTile} from '../src/territory-config.ts';
+import {territoryLayers,sectionEditions,orthophotoEditions,orthophotoBases,canaryEditions,sectionVectorUrl,wmsTile,historicalImages,historicalImageTiles} from '../src/territory-config.ts';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'));
 const index=read('datos/territorio/index.json'),manifest=read('datos/territorio/manifest.json');
 
@@ -61,9 +61,23 @@ test('orthophoto and Canary selectors use all relevant advertised WMS editions',
   const orthophoto=manifest.services.find(s=>s.id==='pnoa-historico').layers;
   const canary=manifest.services.find(s=>s.id==='comarca-canarias').layers;
   assert.deepEqual(orthophotoEditions.map(e=>e.id),orthophoto.map(layer=>layer.name));
+  assert.deepEqual(orthophotoBases.map(e=>e.id),orthophoto.filter(layer=>!['infoVuelos','infoExpeditasLIDAR'].includes(layer.name)).map(layer=>layer.name));
   assert.deepEqual(canaryEditions.map(e=>e.id),canary.filter(layer=>!['WMS_CARTO_EST','ALJTUR2015','CME1','CME2'].includes(layer.name)).map(layer=>layer.name));
   const bierzo=read('datos/territorio/bierzo-boundaries.json');
   assert.equal(new Set(bierzo.boundaries.map(row=>row.code)).size,38);
+});
+
+test('historical bases resolve to imagery and keep their original coverage and source',()=>{
+  assert.equal(new Set(historicalImages.map(image=>image.id)).size,historicalImages.length);
+  assert.ok(historicalImages.some(image=>image.id==='flight-icgc-americano-a'));
+  assert.ok(historicalImages.some(image=>image.id==='flight-madrid-1927'));
+  for(const image of historicalImages){
+    const [west,south,east,north]=image.bounds,[lng,lat]=image.view;
+    assert.ok(lng>=west&&lng<=east&&lat>=south&&lat<=north,image.id);
+    const tile=historicalImageTiles(image);
+    assert.ok(tile.url.startsWith('https://')&&image.sample.startsWith('https://'));
+    if(image.raster.type==='wms')assert.equal(new URL(tile.url).searchParams.get('LAYERS'),image.raster.layer);
+  }
 });
 
 test('additional official layers preserve exact verified map endpoints',()=>{

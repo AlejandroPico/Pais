@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 import {matchesProduct} from '../src/registry.ts';
-import {territoryLayers} from '../src/territory-config.ts';
+import {territoryLayers,historicalImages} from '../src/territory-config.ts';
 import {defaultDimensions,periodTimestamp,queryCube,statisticalParts,unitFor} from '../src/demography-data.ts';
 const root=new URL('../',import.meta.url);
 const read=p=>JSON.parse(fs.readFileSync(new URL(p,root),'utf8'));
@@ -38,6 +38,7 @@ test('registry inventories retain counts, unique identifiers, references and byt
 test('available products link to real map actions and preserved observations; discovery is separate',()=>{
   const actions=new Set(['base:satellite','base:terrain','base:street','terrain','communities','provinces','metric:population','metric:density','metric:women','metric:change','overlay:municipal','overlay:rivers','overlay:rail','overlay:roads','overlay:camino']);
   for(const layer of territoryLayers)actions.add('territory:'+layer.id);
+  for(const image of historicalImages)actions.add('base:'+image.id);
   actions.add('search:addresses');
   actions.add('municipal-changes');
   for(const layer of read('datos/territorio/official-layers.json').layers)actions.add('official-wms:'+layer.id);

@@ -9,7 +9,7 @@ import {overlays} from './sources';
 import {categories} from './categories';
 import {TerritoryController} from './territory';
 import {DemographyController,type StatisticsKind} from './demography';
-import {territoryLayers,orthophotoEditions,historicOrthophoto,wmsTile} from './territory-config';
+import {territoryLayers,orthophotoBases,historicOrthophoto,wmsTile,historicalImages,historicalImageArchives,historicalImageTiles} from './territory-config';
 import {toAtlas,fromAtlas,projectFeature,projectCollection,ATLAS_BOUNDS,shiftedIds,displayRegion} from './atlas-coordinates';
 import {registerAtlasProtocol,atlasTileUrl,addShiftedLayer,addAtlasSeparation} from './atlas-geography';
 import {readTheme,solarTheme,themeOptions,type Theme} from './theme';
@@ -46,7 +46,8 @@ const ignCredit='© IGN y colaboradores · CC BY 4.0';
 function wmts(path:string,layer:string,format:string){
   return path+'?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+layer+'&STYLE=default&FORMAT=image/'+format+'&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}';
 }
-type BaseMap={id:string;name:string;group:string;url?:string;maxzoom?:number;credit?:string;scheme?:'xyz'|'tms';madrid?:boolean};
+type BaseMap={id:string;name:string;group:string;url?:string;maxzoom?:number;credit?:string;scheme?:'xyz'|'tms';
+  history?:(typeof historicalImages)[number]};
 const streetService='https://www.ign.es/wmts/ign-base';
 const rasterService='https://www.ign.es/wmts/mapa-raster';
 const historicalService='https://www.ign.es/wmts/primera-edicion-mtn';
@@ -71,23 +72,14 @@ const baseMaps:BaseMap[]=[
   {id:'mtn25-history',name:'Primera edición MTN25',group:'Cartografía histórica',url:wmts(historicalService,'mtn25-edicion1','jpeg')},
   {id:'mtn50-drafts',name:'Minutas del MTN50',group:'Cartografía histórica',url:wmts(historicalService,'catastrones','jpeg')},
   {id:'historical-plans',name:'Planimetrías (1870–1950)',group:'Cartografía histórica',url:wmts('https://www.ign.es/wmts/minutas-cartograficas','Minutas','png')},
-  ...orthophotoEditions.map(edition=>({
+  ...historicalImages.map(history=>({
+    id:history.id,name:history.name,group:history.group,credit:history.credit,maxzoom:history.maxzoom,
+    ...historicalImageTiles(history),history,
+  })),
+  ...orthophotoBases.map(edition=>({
     id:'flight-'+edition.id,name:edition.name,group:'Ortofotos históricas y vuelos',
     url:wmsTile(historicOrthophoto(edition.id)),credit:historicOrthophoto(edition.id).credit,maxzoom:18,
   })),
-  ...[
-    ['MancelliMadrid','1622 · Mancelli'],
-    ['Texeira','1656 · Texeira'],
-    ['ChalmadrierMadrid','1761 · Chalmandrier'],
-    ['EspinosaMadrid','1769 · Espinosa de los Monteros'],
-    ['GeometricoMadrid','1785 · López'],
-    ['MadozMadrid','1848 · Madoz y Coello'],
-    ['IbanezMadrid','1875 · Ibáñez Íbero'],
-    ['FacundoMadrid','1900 · Cañada'],
-    ['NunezMadrid','1910 · Núñez Granés'],
-    ['AyuntamientoMadrid','1929 · Plano municipal'],
-    ['ParcelarioMadrid','1940–1960 · Parcelario']
-  ].map(([id,name])=>({id:'madrid-'+id,name,group:'Planos históricos de Madrid',url:wmts('https://www.ign.es/wmts/planos',id,'png'),madrid:true})),
 ];
 const rasterBases=baseMaps.filter(item=>item.url);
 let base=baseMaps.some(({id})=>id===hash.get('base'))?hash.get('base')!:'satellite';
@@ -186,13 +178,18 @@ function baseOptions(){
   const groups=[...new Set(baseMaps.map(item=>item.group))];
   return `<label class="base-picker">Mapa base<select id="base-select">${groups.map(group=>
     `<optgroup label="${group}">${baseMaps.filter(item=>item.group===group).map(({id,name})=>
-      `<option value="${id}" ${base===id?'selected':''}>${name}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
+      `<option value="${esc(id)}" ${base===id?'selected':''}>${esc(name)}</option>`).join('')}</optgroup>`).join('')}</select></label><div id="base-history">${baseHistory()}</div>`;
+}
+function baseHistory(){
+  const image=baseMaps.find(item=>item.id===base)?.history;
+  return image?`<p class="data-note">${esc(image.note)} <a href="${esc(image.source)}" target="_blank" rel="noopener">Fuente oficial ↗</a></p><button class="text-button" data-historical-focus>Ir a la zona</button>`:'';
 }
 function categoryPanel(id:string){const c=categories.find(c=>c.id===id)!;let html='';
   if(id==='F01')html=`<details class="submenu"><summary>Comunidades y provincias ${icon('chevron-right')}</summary>${
     layerMenuRow('Comunidades autónomas',`<label class="check-row"><input id="communities-toggle" type="checkbox" ${showCommunities?'checked':''}>Mostrar capa</label>${appearanceFields('community-lines','#fff8d2')}`)
     + layerMenuRow('Provincias',`<label class="check-row"><input id="provinces-toggle" type="checkbox" ${showProvinces?'checked':''}>Mostrar capa</label>${appearanceFields('province-lines','#e9e5d5')}`)
-  }</details>${geography?.panel()||'<p>Preparando cartografía…</p>'}`;
+  }</details>${layerMenuRow('Archivos de vuelos y mapas históricos',historicalImageArchives.map(archive=>
+    `<p class="data-note"><a href="${esc(archive.url)}" target="_blank" rel="noopener">${esc(archive.title)} ↗</a> · ${esc(archive.note)}</p>`).join(''))}${geography?.panel()||'<p>Preparando cartografía…</p>'}`;
   else if(id==='F07')html=ready
     ?layerMenuRow('Indicadores de economía y empresas','<div id="statistics-panel"></div>')
     :'<p class="data-note" role="status">Preparando los indicadores económicos…</p>';
@@ -287,6 +284,9 @@ function bindControls(){
   const kind=(Object.keys(statisticCategories) as StatisticsKind[]).find(key=>statisticCategories[key]===drawerTab);
   if(panel&&kind)void statistics[kind]?.mount(panel);
   $<HTMLSelectElement>('#base-select').onchange=e=>setBase((e.target as HTMLSelectElement).value);
+  $('#base-history').onclick=event=>{
+    if((event.target as HTMLElement).closest('[data-historical-focus]'))focusHistoricalBase(true);
+  };
   document.querySelectorAll<HTMLButtonElement>('button[data-theme]').forEach(button=>{
     button.onclick=()=>setTheme(readTheme(button.dataset.theme||null));
   });
@@ -320,11 +320,12 @@ function updateBackground(map:AtlasMap){
   for(const id of [base,...(base==='street-labels'?['satellite']:[])])if(map.getLayer('base-'+id))paintLayer(map,'base-'+id,image);
 }
 function showBase(map:AtlasMap){
+  const historical=baseMaps.some(item=>item.id===base&&item.history);
   for(const {id} of baseMaps){
     const layer='base-'+id;
     if(!map.getLayer(layer))continue;
     const visible=id===base||id==='satellite'&&base==='street-labels'||id==='neutral'&&base!=='outline'
-      &&(layerAppearance('base-land').color!==undefined||layerAppearance('base-land').opacity!==undefined||layerAppearance('base-image').opacity!==undefined);
+      &&(historical||layerAppearance('base-land').color!==undefined||layerAppearance('base-land').opacity!==undefined||layerAppearance('base-image').opacity!==undefined);
     map.setLayoutProperty(layer,'visibility',visible?'visible':'none');
   }
   updateBackground(map);
@@ -338,7 +339,20 @@ function setBase(next:string){
   for(const m of maps)if(m.getLayer('atlas-opaque-sea')&&m.isSourceLoaded('atlas-visible-sea'))showBase(m);
   const selector=$<HTMLSelectElement>('#base-select');
   if(selector)selector.value=base;
-  if(item.madrid&&ready)map.easeTo({center:[-3.7038,40.419],zoom:13,pitch:0,duration:500});
+  const history=$('#base-history');
+  if(history)history.innerHTML=baseHistory();
+  focusHistoricalBase();
+}
+function focusHistoricalBase(force=false,animate=true){
+  const image=baseMaps.find(item=>item.id===base)?.history;
+  if(!image||!ready)return;
+  const [west,south,east,north]=image.bounds;
+  const {lng,lat}=map.getCenter();
+  const [viewLng,viewLat,zoom]=image.view;
+  if(!force&&lng>=west&&lng<=east&&lat>=south&&lat<=north&&map.getZoom()>=zoom-2)return;
+  const camera={center:[viewLng,viewLat] as [number,number],zoom,pitch:0};
+  if(animate)map.easeTo({...camera,duration:500});
+  else map.jumpTo(camera);
 }
 function terrain(){for(const m of maps)if(m.getSource('dem'))m.setTerrain(tilted?{source:'dem',exaggeration:1.3}:null);$('#terrain-toggle')?.setAttribute('aria-pressed',String(tilted));}
 function activateProduct(action:string){const [kind,id,...parameters]=action.split(':');
@@ -398,9 +412,9 @@ function searchPanel(){openDrawer('search','Buscar','<div id="territory-search">
 
 
 function style():StyleSpecification{return {version:8,glyphs:'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',sources:{
-  ...Object.fromEntries(rasterBases.map(({id,url,maxzoom=19,scheme,credit,madrid})=>[id,{
-    type:'raster',tiles:[madrid?url!:atlasTileUrl(url!,{scheme,maxzoom})],tileSize:256,maxzoom,attribution:credit??ignCredit,
-    ...(madrid?{bounds:[-3.91,40.29,-3.48,40.58]}:{})
+  ...Object.fromEntries(rasterBases.map(({id,url,maxzoom=19,scheme,credit,history})=>[id,{
+    type:'raster',tiles:[history?url!:atlasTileUrl(url!,{scheme,maxzoom})],tileSize:256,maxzoom,attribution:credit??ignCredit,
+    ...(history?{bounds:history.bounds}:{})
   }])),
   dem:{type:'raster-dem',tiles:[atlasTileUrl('https://xyz-mdt.idee.es/1.0.0/raster-dem/{z}/{x}/{y}.png',{size:512,dem:true})],encoding:'mapbox',tileSize:512,minzoom:5,maxzoom:15,attribution:'Modelo de elevaciones © IGN · CC BY 4.0'}
 },layers:[{id:'background',type:'background',paint:{'background-color':'#0b2842'}},...rasterBases.map(({id})=>({id:`base-${id}`,type:'raster' as const,source:id,layout:{visibility:'none' as const},paint:{'raster-fade-duration':150}}))]};}
@@ -466,7 +480,33 @@ async function init(){try{
     },kind,hash);
   }
   geography=new TerritoryController({active,info:$('#info-panel'),icons,onChange:updateData,beforeInspect:()=>{featureQuery?.abort();selected=undefined;for(const m of maps)if(m.getSource('selection'))(m.getSource('selection') as maplibregl.GeoJSONSource).setData({type:'FeatureCollection',features:[]});},closeDrawer,selectLegacy:(f,l)=>{level=l;updateData();selectTerritory(f as Feature<MultiPolygon,Properties>,true);},provinces,communities},hash);let loaded=0;
-  for(const m of maps){m.on('error',e=>{sourceErrors.add((e as unknown as {sourceId?:string}).sourceId||'map');$('#map-status').hidden=false;$('#map-status').textContent='Un servicio cartográfico no ha respondido.';console.warn('Cartographic service error',e.error?.message);});m.on('load',()=>{setupMap(m);if(++loaded===1){ready=true;if(drawerTab==='F06'||drawerTab==='F07'||drawerTab==='F08'||drawerTab==='F09'||drawerTab==='F10'||drawerTab==='F11'||drawerTab==='F12'||drawerTab==='F13'){const category=drawerTab;closeDrawer();categoryPanel(category);}fitOverview();const lng=Number(hash.get('lng')),lat=Number(hash.get('lat')),z=Number(hash.get('z'));if(compatibleLayout&&hash.has('lng')&&Number.isFinite(lng)&&Number.isFinite(lat)&&Number.isFinite(z)&&lng>=-20&&lng<=7&&lat>=25.5&&lat<=46.5&&z>=3&&z<=18)map.jumpTo({center:[lng,lat],zoom:z,pitch:0});terrain();updateData();syncLayerScales();if(!sourceErrors.size)$('#map-status').hidden=true;}});}
+  for(const m of maps){
+    m.on('error',e=>{
+      sourceErrors.add((e as unknown as {sourceId?:string}).sourceId||'map');
+      $('#map-status').hidden=false;
+      $('#map-status').textContent='Un servicio cartográfico no ha respondido.';
+      console.warn('Cartographic service error',e.error?.message);
+    });
+    m.on('load',()=>{
+      setupMap(m);
+      if(++loaded!==1)return;
+      ready=true;
+      if(['F06','F07','F08','F09','F10','F11','F12','F13'].some(category=>category===drawerTab)){
+        const category=drawerTab;
+        closeDrawer();
+        categoryPanel(category);
+      }
+      fitOverview();
+      const lng=Number(hash.get('lng')),lat=Number(hash.get('lat')),z=Number(hash.get('z'));
+      if(compatibleLayout&&hash.has('lng')&&lng>=-20&&lng<=7&&lat>=25.5&&lat<=46.5&&z>=3&&z<=18){
+        map.jumpTo({center:[lng,lat],zoom:z,pitch:0});
+      }else focusHistoricalBase(false,false);
+      terrain();
+      updateData();
+      syncLayerScales();
+      if(!sourceErrors.size)$('#map-status').hidden=true;
+    });
+  }
   map.touchZoomRotate.disableRotation();map.on('zoomend',syncLayerScales);map.on('moveend',()=>{const c=map.getCenter(),lng=Math.max(ATLAS_BOUNDS[0][0],Math.min(ATLAS_BOUNDS[1][0],c.lng)),lat=Math.max(ATLAS_BOUNDS[0][1],Math.min(ATLAS_BOUNDS[1][1],c.lat));if(c.lng!==lng||c.lat!==lat)map.jumpTo({center:[lng,lat],bearing:0,pitch:0});});new ResizeObserver(()=>{maps.forEach(m=>m.resize());if(ready)fitOverview();}).observe($('.map-area'));
 }catch(error){console.error(error);$('#map-status').hidden=false;$('#map-status').innerHTML='No se pudo iniciar el mapa. <button id="retry">Reintentar</button>';$('#retry').onclick=()=>location.reload();}}
 

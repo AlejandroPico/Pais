@@ -1,0 +1,936 @@
+{
+  "revision": "2026-12-23",
+  "images": [
+    {
+      "id": "madrid-MancelliMadrid",
+      "name": "Madrid · Mancelli (1622)",
+      "group": "Planos históricos de Madrid",
+      "sourceId": "F006",
+      "source": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "credit": "Cartoteca del IGN · CNIG",
+      "license": "Licencia de uso del IGN compatible con CC BY 4.0",
+      "period": {
+        "from": "1622",
+        "to": "1622"
+      },
+      "coverage": "Madrid · el ámbito varía según el plano original",
+      "note": "Plano histórico georreferenciado por el IGN. La escala y la exactitud de los trazados dependen del documento original.",
+      "bounds": [
+        -4,
+        40.1,
+        -3.4,
+        40.8
+      ],
+      "view": [
+        -3.704,
+        40.416,
+        14
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://www.ign.es/wms/planos",
+        "layer": "mancelliMadrid"
+      },
+      "sample": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=mancelliMadrid&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=-413227.39,4925679.70,-411427.39,4927479.70"
+    },
+    {
+      "id": "madrid-Texeira",
+      "name": "Madrid · Texeira (1656)",
+      "group": "Planos históricos de Madrid",
+      "sourceId": "F006",
+      "source": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "credit": "Cartoteca del IGN · CNIG",
+      "license": "Licencia de uso del IGN compatible con CC BY 4.0",
+      "period": {
+        "from": "1656",
+        "to": "1656"
+      },
+      "coverage": "Madrid · el ámbito varía según el plano original",
+      "note": "Plano histórico georreferenciado por el IGN. La escala y la exactitud de los trazados dependen del documento original.",
+      "bounds": [
+        -4,
+        40.1,
+        -3.4,
+        40.8
+      ],
+      "view": [
+        -3.704,
+        40.416,
+        14
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://www.ign.es/wms/planos",
+        "layer": "texeira"
+      },
+      "sample": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=texeira&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=-413227.39,4925679.70,-411427.39,4927479.70"
+    },
+    {
+      "id": "madrid-ChalmadrierMadrid",
+      "name": "Madrid · Nicolás Chalmandrier (1761)",
+      "group": "Planos históricos de Madrid",
+      "sourceId": "F006",
+      "source": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "credit": "Cartoteca del IGN · CNIG",
+      "license": "Licencia de uso del IGN compatible con CC BY 4.0",
+      "period": {
+        "from": "1761",
+        "to": "1761"
+      },
+      "coverage": "Madrid · el ámbito varía según el plano original",
+      "note": "Plano histórico georreferenciado por el IGN. La escala y la exactitud de los trazados dependen del documento original.",
+      "bounds": [
+        -4,
+        40.1,
+        -3.4,
+        40.8
+      ],
+      "view": [
+        -3.704,
+        40.416,
+        14
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://www.ign.es/wms/planos",
+        "layer": "chalmadrierMadrid"
+      },
+      "sample": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=chalmadrierMadrid&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=-413227.39,4925679.70,-411427.39,4927479.70"
+    },
+    {
+      "id": "madrid-EspinosaMadrid",
+      "name": "Madrid · Espinosa de los Monteros (1769)",
+      "group": "Planos históricos de Madrid",
+      "sourceId": "F006",
+      "source": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "credit": "Cartoteca del IGN · CNIG",
+      "license": "Licencia de uso del IGN compatible con CC BY 4.0",
+      "period": {
+        "from": "1769",
+        "to": "1769"
+      },
+      "coverage": "Madrid · el ámbito varía según el plano original",
+      "note": "Plano histórico georreferenciado por el IGN. La escala y la exactitud de los trazados dependen del documento original.",
+      "bounds": [
+        -4,
+        40.1,
+        -3.4,
+        40.8
+      ],
+      "view": [
+        -3.704,
+        40.416,
+        14
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://www.ign.es/wms/planos",
+        "layer": "espinosaMadrid"
+      },
+      "sample": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=espinosaMadrid&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=-413227.39,4925679.70,-411427.39,4927479.70"
+    },
+    {
+      "id": "madrid-GeometricoMadrid",
+      "name": "Madrid · Tomás López (1785)",
+      "group": "Planos históricos de Madrid",
+      "sourceId": "F006",
+      "source": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "credit": "Cartoteca del IGN · CNIG",
+      "license": "Licencia de uso del IGN compatible con CC BY 4.0",
+      "period": {
+        "from": "1785",
+        "to": "1785"
+      },
+      "coverage": "Madrid · el ámbito varía según el plano original",
+      "note": "Plano histórico georreferenciado por el IGN. La escala y la exactitud de los trazados dependen del documento original.",
+      "bounds": [
+        -4,
+        40.1,
+        -3.4,
+        40.8
+      ],
+      "view": [
+        -3.704,
+        40.416,
+        14
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://www.ign.es/wms/planos",
+        "layer": "geometricoMadrid"
+      },
+      "sample": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=geometricoMadrid&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=-413227.39,4925679.70,-411427.39,4927479.70"
+    },
+    {
+      "id": "plan-barcelona-1823-1827",
+      "name": "Barcelona · Lever-nivelé (1823–1827)",
+      "group": "Cartografía histórica",
+      "sourceId": "F159",
+      "source": "https://www.icgc.cat/es/Geoinformacion-y-mapas/Mapas/Mapas-antiguos/Lever-nivele-de-la-place-de-Barcelona-1823-1827",
+      "credit": "ICGC · Service historique de la Défense",
+      "license": "Condiciones indicadas en la ficha del ICGC",
+      "period": {
+        "from": "1823",
+        "to": "1827"
+      },
+      "coverage": "Barcelona · extramuros, Montjuïc y Barceloneta",
+      "note": "Plano militar francés georreferenciado. Representa Montjuïc, la Barceloneta y los alrededores de la ciudad amurallada. La zona intramuros está sin dibujar.",
+      "bounds": [
+        2.138,
+        41.344,
+        2.214,
+        41.436
+      ],
+      "view": [
+        2.1623,
+        41.369,
+        15
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "tiles",
+        "url": "https://tilemaps.icgc.cat/vt/tiles/2025bcn1827_8a22_riobilin/{z}/{x}/{y}.png"
+      },
+      "sample": "https://tilemaps.icgc.cat/vt/tiles/2025bcn1827_8a22_riobilin/15/16580/12240.png"
+    },
+    {
+      "id": "madrid-MadozMadrid",
+      "name": "Madrid · Madoz y Coello (1848)",
+      "group": "Planos históricos de Madrid",
+      "sourceId": "F006",
+      "source": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "credit": "Cartoteca del IGN · CNIG",
+      "license": "Licencia de uso del IGN compatible con CC BY 4.0",
+      "period": {
+        "from": "1848",
+        "to": "1848"
+      },
+      "coverage": "Madrid · el ámbito varía según el plano original",
+      "note": "Plano histórico georreferenciado por el IGN. La escala y la exactitud de los trazados dependen del documento original.",
+      "bounds": [
+        -4,
+        40.1,
+        -3.4,
+        40.8
+      ],
+      "view": [
+        -3.704,
+        40.416,
+        14
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://www.ign.es/wms/planos",
+        "layer": "madozMadrid"
+      },
+      "sample": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=madozMadrid&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=-413227.39,4925679.70,-411427.39,4927479.70"
+    },
+    {
+      "id": "madrid-IbanezMadrid",
+      "name": "Madrid · Ibáñez Íbero (1875)",
+      "group": "Planos históricos de Madrid",
+      "sourceId": "F006",
+      "source": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "credit": "Cartoteca del IGN · CNIG",
+      "license": "Licencia de uso del IGN compatible con CC BY 4.0",
+      "period": {
+        "from": "1875",
+        "to": "1875"
+      },
+      "coverage": "Madrid · el ámbito varía según el plano original",
+      "note": "Plano histórico georreferenciado por el IGN. La escala y la exactitud de los trazados dependen del documento original.",
+      "bounds": [
+        -4,
+        40.1,
+        -3.4,
+        40.8
+      ],
+      "view": [
+        -3.704,
+        40.416,
+        14
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://www.ign.es/wms/planos",
+        "layer": "ibanezMadrid"
+      },
+      "sample": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ibanezMadrid&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=-413227.39,4925679.70,-411427.39,4927479.70"
+    },
+    {
+      "id": "madrid-FacundoMadrid",
+      "name": "Madrid · Facundo Cañada (1900)",
+      "group": "Planos históricos de Madrid",
+      "sourceId": "F006",
+      "source": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "credit": "Cartoteca del IGN · CNIG",
+      "license": "Licencia de uso del IGN compatible con CC BY 4.0",
+      "period": {
+        "from": "1900",
+        "to": "1900"
+      },
+      "coverage": "Madrid · el ámbito varía según el plano original",
+      "note": "Plano histórico georreferenciado por el IGN. La escala y la exactitud de los trazados dependen del documento original.",
+      "bounds": [
+        -4,
+        40.1,
+        -3.4,
+        40.8
+      ],
+      "view": [
+        -3.704,
+        40.416,
+        14
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://www.ign.es/wms/planos",
+        "layer": "facundoMadrid"
+      },
+      "sample": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=facundoMadrid&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=-413227.39,4925679.70,-411427.39,4927479.70"
+    },
+    {
+      "id": "madrid-NunezMadrid",
+      "name": "Madrid · Núñez Granés (1910)",
+      "group": "Planos históricos de Madrid",
+      "sourceId": "F006",
+      "source": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "credit": "Cartoteca del IGN · CNIG",
+      "license": "Licencia de uso del IGN compatible con CC BY 4.0",
+      "period": {
+        "from": "1910",
+        "to": "1910"
+      },
+      "coverage": "Madrid · el ámbito varía según el plano original",
+      "note": "Plano histórico georreferenciado por el IGN. La escala y la exactitud de los trazados dependen del documento original.",
+      "bounds": [
+        -4,
+        40.1,
+        -3.4,
+        40.8
+      ],
+      "view": [
+        -3.704,
+        40.416,
+        14
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://www.ign.es/wms/planos",
+        "layer": "nunezMadrid"
+      },
+      "sample": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=nunezMadrid&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=-413227.39,4925679.70,-411427.39,4927479.70"
+    },
+    {
+      "id": "flight-madrid-1927",
+      "name": "Madrid · Ortofoto de 1927",
+      "group": "Ortofotos históricas y vuelos",
+      "sourceId": "F170",
+      "source": "https://geoportal.madrid.es/IDEAM_WBGEOPORTAL/dataset.iam?id=SPA_28079_SERVICIO_ORTOFOTO_1927_08_VC",
+      "credit": "© Ayuntamiento de Madrid",
+      "license": "CC BY 4.0",
+      "period": {
+        "from": "1927",
+        "to": "1927"
+      },
+      "coverage": "Madrid · ámbito urbano de la edición municipal",
+      "note": "Ortofoto histórica de 8 cm del Ayuntamiento de Madrid. Fuera de la cobertura el terreno se ve en gris.",
+      "bounds": [
+        -3.76530494,
+        40.36780662,
+        -3.62139067,
+        40.49111424
+      ],
+      "view": [
+        -3.703,
+        40.421,
+        13
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://servpub.madrid.es/georaster/ORTOFOTOS_COMPLETAS/ORTO_1927_E10000_08_10/ows",
+        "layer": "ORTO_1927_E10000_08_10"
+      },
+      "sample": "https://servpub.madrid.es/georaster/ORTOFOTOS_COMPLETAS/ORTO_1927_E10000_08_10/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTO_1927_E10000_08_10&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=-413116.07,4926410.79,-411316.07,4928210.79"
+    },
+    {
+      "id": "flight-navarra-1927-1934",
+      "name": "Navarra · Vuelo de Ruiz de Alda (1927–1934)",
+      "group": "Ortofotos históricas y vuelos",
+      "sourceId": "F165",
+      "source": "https://geoportal.navarra.es/es/web/geoportal/mapas/imagenes-aereas-historicas",
+      "credit": "© Gobierno de Navarra · SITNA",
+      "license": "Condiciones del servicio oficial IDENA",
+      "period": {
+        "from": "1927",
+        "to": "1934"
+      },
+      "coverage": "Navarra · según el ámbito de la pseudo-ortofoto",
+      "note": "Pseudo-ortofoto del Gobierno de Navarra. Reúne tomas de 1927, 1928, 1929, 1930, 1931, 1933 y 1934. El año varía según la zona.",
+      "bounds": [
+        -2.517684,
+        41.889106,
+        -0.656453,
+        43.351791
+      ],
+      "view": [
+        -1.645,
+        42.816,
+        13
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://idena.navarra.es/ogc/wms",
+        "layer": "ortofoto_2500_1929"
+      },
+      "sample": "https://idena.navarra.es/ogc/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ortofoto_2500_1929&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=-184020.56,5283106.97,-182220.56,5284906.97"
+    },
+    {
+      "id": "madrid-AyuntamientoMadrid",
+      "name": "Madrid · Plano parcelario (1929)",
+      "group": "Planos históricos de Madrid",
+      "sourceId": "F006",
+      "source": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "credit": "Cartoteca del IGN · CNIG",
+      "license": "Licencia de uso del IGN compatible con CC BY 4.0",
+      "period": {
+        "from": "1929",
+        "to": "1929"
+      },
+      "coverage": "Madrid · el ámbito varía según el plano original",
+      "note": "Plano histórico georreferenciado por el IGN. La escala y la exactitud de los trazados dependen del documento original.",
+      "bounds": [
+        -4,
+        40.1,
+        -3.4,
+        40.8
+      ],
+      "view": [
+        -3.704,
+        40.416,
+        14
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://www.ign.es/wms/planos",
+        "layer": "ayuntamientoMadrid"
+      },
+      "sample": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ayuntamientoMadrid&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=-413227.39,4925679.70,-411427.39,4927479.70"
+    },
+    {
+      "id": "flight-segura-1929-1930",
+      "name": "Segura · Vuelo de Ruiz de Alda (1929–1930)",
+      "group": "Ortofotos históricas y vuelos",
+      "sourceId": "F020",
+      "source": "https://www.chsegura.es/es/cuenca/cartografia/servicios-web-de-mapas/directorio-de-servicios-web-de-mapas/",
+      "credit": "© Confederación Hidrográfica del Segura",
+      "license": "Condiciones del servicio de la Confederación Hidrográfica del Segura",
+      "period": {
+        "from": "1929",
+        "to": "1930"
+      },
+      "coverage": "Cobertura parcial de la cuenca del Segura y zonas de regadío",
+      "note": "Mosaico parcial del vuelo de Ruiz de Alda. Se abre en Murcia. La cobertura incluye zonas de las vegas del Segura, Hellín, Lorca y Cartagena.",
+      "bounds": [
+        -2.6,
+        37.15,
+        -0.65,
+        38.85
+      ],
+      "view": [
+        -1.128,
+        37.985,
+        13
+      ],
+      "maxzoom": 17,
+      "raster": {
+        "type": "tiles",
+        "url": "https://www.chsegura.es/server/rest/services/VISOR_CHSIC3/VISOR_PUBLICO_ETRS89_v5_RuizdeAlda/MapServer/export?f=image&bboxSR=3857&imageSR=3857&size=256,256&format=png32&transparent=true&bbox={bbox-epsg-3857}"
+      },
+      "sample": "https://www.chsegura.es/server/rest/services/VISOR_CHSIC3/VISOR_PUBLICO_ETRS89_v5_RuizdeAlda/MapServer/export?f=image&bboxSR=3857&imageSR=3857&size=256,256&format=png32&transparent=true&bbox=-128268.39,4574607.03,-122868.39,4580007.03"
+    },
+    {
+      "id": "madrid-ParcelarioMadrid",
+      "name": "Madrid · Plano parcelario (1940–1960)",
+      "group": "Planos históricos de Madrid",
+      "sourceId": "F006",
+      "source": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "credit": "Cartoteca del IGN · CNIG",
+      "license": "Licencia de uso del IGN compatible con CC BY 4.0",
+      "period": {
+        "from": "1940",
+        "to": "1960"
+      },
+      "coverage": "Madrid · el ámbito varía según el plano original",
+      "note": "Plano histórico georreferenciado por el IGN. La escala y la exactitud de los trazados dependen del documento original.",
+      "bounds": [
+        -4,
+        40.1,
+        -3.4,
+        40.8
+      ],
+      "view": [
+        -3.704,
+        40.416,
+        14
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://www.ign.es/wms/planos",
+        "layer": "parcelarioMadrid"
+      },
+      "sample": "https://www.ign.es/wms/planos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=parcelarioMadrid&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=-413227.39,4925679.70,-411427.39,4927479.70"
+    },
+    {
+      "id": "flight-madrid-1941",
+      "name": "Madrid · Ortofoto de 1941",
+      "group": "Ortofotos históricas y vuelos",
+      "sourceId": "F170",
+      "source": "https://geoportal.madrid.es/IDEAM_WBGEOPORTAL/dataset.iam?id=SPA_28079_SERVICIO_ORTOFOTO_1941_5_VC",
+      "credit": "© Ayuntamiento de Madrid",
+      "license": "CC BY 4.0",
+      "period": {
+        "from": "1941",
+        "to": "1941"
+      },
+      "coverage": "Madrid · ámbito urbano de la edición municipal",
+      "note": "Ortofoto histórica de 5 cm del Ayuntamiento de Madrid. Fuera de la cobertura el terreno se ve en gris.",
+      "bounds": [
+        -3.73019636,
+        40.38907785,
+        -3.68744912,
+        40.43776586
+      ],
+      "view": [
+        -3.703,
+        40.421,
+        13
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://servpub.madrid.es/georaster/ORTOFOTOS_COMPLETAS/ORTO_1941_E3000_5_10/ows",
+        "layer": "ORTO_1941_E3000_5_10"
+      },
+      "sample": "https://servpub.madrid.es/georaster/ORTOFOTOS_COMPLETAS/ORTO_1941_E3000_5_10/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTO_1941_E3000_5_10&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=-413116.07,4926410.79,-411316.07,4928210.79"
+    },
+    {
+      "id": "flight-madrid-1943",
+      "name": "Madrid · Ortofoto de 1943",
+      "group": "Ortofotos históricas y vuelos",
+      "sourceId": "F170",
+      "source": "https://geoportal.madrid.es/IDEAM_WBGEOPORTAL/dataset.iam?id=SPA_28079_SERVICIO_ORTOFOTO_1943_20_VC",
+      "credit": "© Ayuntamiento de Madrid",
+      "license": "Condiciones de reutilización del Geoportal del Ayuntamiento de Madrid",
+      "period": {
+        "from": "1943",
+        "to": "1943"
+      },
+      "coverage": "Madrid · ámbito urbano de la edición municipal",
+      "note": "Ortofoto histórica de 20 cm del Ayuntamiento de Madrid. Fuera de la cobertura el terreno se ve en gris.",
+      "bounds": [
+        -3.73384176,
+        40.36138494,
+        -3.62084295,
+        40.49579546
+      ],
+      "view": [
+        -3.703,
+        40.421,
+        13
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://servpub.madrid.es/georaster/ORTOFOTOS_COMPLETAS/ORTO_1943_E12500_20_10/ows",
+        "layer": "ORTO_1943_E12500_20_10"
+      },
+      "sample": "https://servpub.madrid.es/georaster/ORTOFOTOS_COMPLETAS/ORTO_1943_E12500_20_10/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTO_1943_E12500_20_10&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=-413116.07,4926410.79,-411316.07,4928210.79"
+    },
+    {
+      "id": "flight-icgc-americano-a",
+      "name": "Americano · Serie A · Cataluña (1945–1946)",
+      "group": "Ortofotos históricas y vuelos",
+      "sourceId": "F159",
+      "source": "https://www.icgc.cat/es/Geoinformacion-y-mapas/Datos-y-productos/Imagen/Ortofoto-Territorial",
+      "credit": "© ICGC · CC BY 4.0",
+      "license": "CC BY 4.0",
+      "period": {
+        "from": "1945",
+        "to": "1946"
+      },
+      "coverage": "Cataluña · según huella y edición del ICGC",
+      "note": "Mosaico de 1 m del ICGC, con cobertura parcial y fotogramas de ambos años. Las zonas sin imagen se ven en gris.",
+      "bounds": [
+        0.1,
+        40.5,
+        3.37,
+        42.92
+      ],
+      "view": [
+        2.172,
+        41.388,
+        13
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms",
+        "layer": "ortofoto_blanc_i_negre_1945-1946"
+      },
+      "sample": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ortofoto_blanc_i_negre_1945-1946&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=240885.93,5068841.13,242685.93,5070641.13"
+    },
+    {
+      "id": "flight-icgc-americano-a-1945",
+      "name": "Americano · Serie A · Cataluña (1945)",
+      "group": "Ortofotos históricas y vuelos",
+      "sourceId": "F159",
+      "source": "https://www.icgc.cat/es/Geoinformacion-y-mapas/Datos-y-productos/Imagen/Ortofoto-Territorial",
+      "credit": "© ICGC · CC BY 4.0",
+      "license": "CC BY 4.0",
+      "period": {
+        "from": "1945",
+        "to": "1945"
+      },
+      "coverage": "Cataluña · según huella y edición del ICGC",
+      "note": "Selección de 1945. Se abre en Tarragona, dentro de la cobertura comprobada. Las zonas sin imagen se ven en gris.",
+      "bounds": [
+        0.1,
+        40.5,
+        3.37,
+        42.92
+      ],
+      "view": [
+        1.24,
+        41.118,
+        13
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms",
+        "layer": "ortofoto_1m_blanc_i_negre_1945"
+      },
+      "sample": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ortofoto_1m_blanc_i_negre_1945&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=137136.17,5028862.25,138936.17,5030662.25"
+    },
+    {
+      "id": "flight-navarra-americano-a",
+      "name": "Americano · Serie A · Navarra (1945–1946)",
+      "group": "Ortofotos históricas y vuelos",
+      "sourceId": "F165",
+      "source": "https://geoportal.navarra.es/es/web/geoportal/mapas/imagenes-aereas-historicas",
+      "credit": "© Gobierno de Navarra · SITNA",
+      "license": "Condiciones del servicio oficial IDENA",
+      "period": {
+        "from": "1945",
+        "to": "1946"
+      },
+      "coverage": "Navarra · según el ámbito de la pseudo-ortofoto",
+      "note": "Pseudo-ortofoto del Gobierno de Navarra en blanco y negro, con píxel de 50 cm. Se abre en Pamplona.",
+      "bounds": [
+        -2.530006,
+        41.853346,
+        -0.668777,
+        43.351844
+      ],
+      "view": [
+        -1.645,
+        42.816,
+        13
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://idena.navarra.es/ogc/wms",
+        "layer": "ortofoto_10000_1945"
+      },
+      "sample": "https://idena.navarra.es/ogc/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ortofoto_10000_1945&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=-184020.56,5283106.97,-182220.56,5284906.97"
+    },
+    {
+      "id": "flight-euskadi-americano-a",
+      "name": "Americano · Serie A · País Vasco (1945–1946)",
+      "group": "Ortofotos históricas y vuelos",
+      "sourceId": "F166",
+      "source": "https://www.geo.euskadi.eus/geonetwork/srv/spa/metadata.show?uuid=md_IDEEu_ORTOFOTO_1945_46_es",
+      "credit": "Eusko Jaurlaritza / Gobierno Vasco - Instituto Geográfico Nacional",
+      "license": "CC BY 3.0",
+      "period": {
+        "from": "1945",
+        "to": "1946"
+      },
+      "coverage": "País Vasco · huella del servicio geoEuskadi",
+      "note": "Ortofoto del País Vasco en blanco y negro, con resolución de 50 cm. Se abre en Bilbao.",
+      "bounds": [
+        -3.52633,
+        42.408322,
+        -1.678444,
+        43.502419
+      ],
+      "view": [
+        -2.932,
+        43.262,
+        13
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://www.geo.euskadi.eus/WMS_ORTOARGAZKIAK",
+        "layer": "ORTO_1945_46_AMERICANO"
+      },
+      "sample": "https://www.geo.euskadi.eus/WMS_ORTOARGAZKIAK?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTO_1945_46_AMERICANO&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=-327288.75,5351036.33,-325488.75,5352836.33"
+    },
+    {
+      "id": "flight-icgc-americano-a-1946",
+      "name": "Americano · Serie A · Cataluña (1946)",
+      "group": "Ortofotos históricas y vuelos",
+      "sourceId": "F159",
+      "source": "https://www.icgc.cat/es/Geoinformacion-y-mapas/Datos-y-productos/Imagen/Ortofoto-Territorial",
+      "credit": "© ICGC · CC BY 4.0",
+      "license": "CC BY 4.0",
+      "period": {
+        "from": "1946",
+        "to": "1946"
+      },
+      "coverage": "Cataluña · según huella y edición del ICGC",
+      "note": "Selección de 1946. Se abre en Barcelona, dentro de la cobertura comprobada. Las zonas sin imagen se ven en gris.",
+      "bounds": [
+        0.1,
+        40.5,
+        3.37,
+        42.92
+      ],
+      "view": [
+        2.172,
+        41.388,
+        13
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms",
+        "layer": "ortofoto_1m_blanc_i_negre_1946"
+      },
+      "sample": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ortofoto_1m_blanc_i_negre_1946&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=240885.93,5068841.13,242685.93,5070641.13"
+    },
+    {
+      "id": "flight-icgc-americano-b",
+      "name": "Americano · Serie B · Cataluña (1956–1957)",
+      "group": "Ortofotos históricas y vuelos",
+      "sourceId": "F159",
+      "source": "https://www.icgc.cat/es/Geoinformacion-y-mapas/Datos-y-productos/Imagen/Ortofoto-Territorial",
+      "credit": "© ICGC · CC BY 4.0",
+      "license": "CC BY 4.0",
+      "period": {
+        "from": "1956",
+        "to": "1957"
+      },
+      "coverage": "Cataluña · según huella y edición del ICGC",
+      "note": "Mosaico del ICGC de 50 cm en blanco y negro. Las zonas sin imagen se ven en gris.",
+      "bounds": [
+        0.1,
+        40.5,
+        3.37,
+        42.92
+      ],
+      "view": [
+        2.172,
+        41.388,
+        13
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms",
+        "layer": "ortofoto_blanc_i_negre_1956-1957"
+      },
+      "sample": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ortofoto_blanc_i_negre_1956-1957&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=240885.93,5068841.13,242685.93,5070641.13"
+    },
+    {
+      "id": "flight-icgc-1970-1977",
+      "name": "Ortofoto territorial · Cataluña (1970–1977)",
+      "group": "Ortofotos históricas y vuelos",
+      "sourceId": "F159",
+      "source": "https://www.icgc.cat/es/Geoinformacion-y-mapas/Datos-y-productos/Imagen/Ortofoto-Territorial",
+      "credit": "© ICGC · CC BY 4.0",
+      "license": "CC BY 4.0",
+      "period": {
+        "from": "1970",
+        "to": "1977"
+      },
+      "coverage": "Cataluña · según huella y edición del ICGC",
+      "note": "Ortofoto territorial del ICGC en blanco y negro. Las zonas sin imagen se ven en gris.",
+      "bounds": [
+        0.1,
+        40.5,
+        3.37,
+        42.92
+      ],
+      "view": [
+        2.172,
+        41.388,
+        13
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms",
+        "layer": "ortofoto_blanc_i_negre_1970-1977"
+      },
+      "sample": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ortofoto_blanc_i_negre_1970-1977&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=240885.93,5068841.13,242685.93,5070641.13"
+    },
+    {
+      "id": "flight-icgc-1983-1989",
+      "name": "Ortofoto territorial · Cataluña (1983–1989)",
+      "group": "Ortofotos históricas y vuelos",
+      "sourceId": "F159",
+      "source": "https://www.icgc.cat/es/Geoinformacion-y-mapas/Datos-y-productos/Imagen/Ortofoto-Territorial",
+      "credit": "© ICGC · CC BY 4.0",
+      "license": "CC BY 4.0",
+      "period": {
+        "from": "1983",
+        "to": "1989"
+      },
+      "coverage": "Cataluña · según huella y edición del ICGC",
+      "note": "Ortofoto territorial del ICGC en blanco y negro. Las zonas sin imagen se ven en gris.",
+      "bounds": [
+        0.1,
+        40.5,
+        3.37,
+        42.92
+      ],
+      "view": [
+        2.172,
+        41.388,
+        13
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms",
+        "layer": "ortofoto_blanc_i_negre_1983-1989"
+      },
+      "sample": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ortofoto_blanc_i_negre_1983-1989&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=240885.93,5068841.13,242685.93,5070641.13"
+    },
+    {
+      "id": "flight-icgc-1990",
+      "name": "Ortofoto territorial · Cataluña (1990)",
+      "group": "Ortofotos históricas y vuelos",
+      "sourceId": "F159",
+      "source": "https://www.icgc.cat/es/Geoinformacion-y-mapas/Datos-y-productos/Imagen/Ortofoto-Territorial",
+      "credit": "© ICGC · CC BY 4.0",
+      "license": "CC BY 4.0",
+      "period": {
+        "from": "1990",
+        "to": "1990"
+      },
+      "coverage": "Cataluña · según huella y edición del ICGC",
+      "note": "Ortofoto territorial del ICGC en blanco y negro. Las zonas sin imagen se ven en gris.",
+      "bounds": [
+        0.1,
+        40.5,
+        3.37,
+        42.92
+      ],
+      "view": [
+        2.172,
+        41.388,
+        13
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms",
+        "layer": "ortofoto_blanc_i_negre_1990"
+      },
+      "sample": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ortofoto_blanc_i_negre_1990&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=240885.93,5068841.13,242685.93,5070641.13"
+    },
+    {
+      "id": "flight-icgc-1994-1997",
+      "name": "Ortofoto territorial · Cataluña (1994–1997)",
+      "group": "Ortofotos históricas y vuelos",
+      "sourceId": "F159",
+      "source": "https://www.icgc.cat/es/Geoinformacion-y-mapas/Datos-y-productos/Imagen/Ortofoto-Territorial",
+      "credit": "© ICGC · CC BY 4.0",
+      "license": "CC BY 4.0",
+      "period": {
+        "from": "1994",
+        "to": "1997"
+      },
+      "coverage": "Cataluña · según huella y edición del ICGC",
+      "note": "Ortofoto territorial del ICGC en blanco y negro. Las zonas sin imagen se ven en gris.",
+      "bounds": [
+        0.1,
+        40.5,
+        3.37,
+        42.92
+      ],
+      "view": [
+        2.172,
+        41.388,
+        13
+      ],
+      "maxzoom": 18,
+      "raster": {
+        "type": "wms",
+        "url": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms",
+        "layer": "ortofoto_blanc_i_negre_1994-1997"
+      },
+      "sample": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ortofoto_blanc_i_negre_1994-1997&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&CRS=EPSG%3A3857&BBOX=240885.93,5068841.13,242685.93,5070641.13"
+    }
+  ],
+  "archives": [
+    {
+      "title": "Cuenca del Ebro · Fotoplano de 1927",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/fotoplano-vuelo-historico-cuenca-ebro",
+      "note": "Descarga de hojas georreferenciadas del CNIG. La cobertura es parcial y sigue el corredor del Ebro."
+    },
+    {
+      "title": "SITEbro · Vuelo del Ebro",
+      "url": "https://iber.chebro.es/sitebro/sitebro.aspx",
+      "note": "Visor oficial de la Confederación Hidrográfica del Ebro."
+    },
+    {
+      "title": "Navarra · Año de cada fotograma del mosaico 1927–1934",
+      "url": "https://idena.navarra.es/metadata/spaSITNAORTOFO_Pol_FechaV1927.xml",
+      "note": "Ficha de la capa oficial que documenta el año de vuelo de cada zona del mosaico."
+    },
+    {
+      "title": "Extremadura · Serie A (1945–1946)",
+      "url": "https://sitex.juntaex.es/SITEX/centrodescargas/view/4",
+      "note": "La Junta publica descargas de la ortofoto de 1 m."
+    },
+    {
+      "title": "Fototeca del CNIG · Originales y coberturas",
+      "url": "https://fototeca.cnig.es/fototeca/",
+      "note": "Consulta los fotogramas conservados, incluidos los vuelos locales de 1930–1936 y los originales de la Serie A de 1945–1946."
+    },
+    {
+      "title": "IGN · Catálogo de vuelos históricos",
+      "url": "https://pnoa.ign.es/pnoa-imagen/fotogramas-y-ortofotos-historicas",
+      "note": "Fechas, campañas y disponibilidad de fotogramas y ortofotos."
+    },
+    {
+      "title": "El Ojo del Tiempo · ICGC",
+      "url": "https://visors.icgc.cat/ulldeltemps/#14.72/41.37962/2.1316",
+      "note": "Comparación de la imagen actual con los vuelos históricos de Cataluña."
+    },
+    {
+      "title": "CNIG · Cartografía de los siglos XV a XIX",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/busquedaIdProductor.do?Serie=CAANT&idProductor=T0001601",
+      "note": "Colección de mapas y planos digitalizados de la Cartoteca del IGN."
+    }
+  ]
+}

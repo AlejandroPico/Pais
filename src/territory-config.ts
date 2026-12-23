@@ -3,6 +3,7 @@ import localInventory from '../registry/local-territory.json' with {type:'json'}
 import cnigHistory from '../registry/cnig-history.json' with {type:'json'};
 import ignEditions from '../registry/ign-territory-editions.json' with {type:'json'};
 import healthGeography from '../registry/health-geography.json' with {type:'json'};
+import historicalImagery from '../datos/territorio/historical-imagery.json' with {type:'json'};
 
 export type WmsProvider={id:string;url:string;layers:string;styles?:string;tileEndpoint?:string;version?:'1.1.1'|'1.3.0';requestCrs?:string;sourceId:string;credit:string;bounds:[number,number,number,number];queryable?:boolean;infoFormat?:string};
 type LocalProduct={id:string;title:string;sourceId:string;url:string;download:string;count:number;file:string;period:string;
@@ -21,6 +22,21 @@ const biz=(layers:string):WmsProvider=>({id:'bizkaia',url:'https://geo.bizkaia.e
 const gip=(layers:string):WmsProvider=>({id:'gipuzkoa',url:'https://b5m.gipuzkoa.eus/inspire/wms/gipuzkoa_wms',layers,sourceId:'F179',credit:'Diputación Foral de Gipuzkoa · b5m',bounds:[-2.65,42.9,-1.7,43.45],queryable:true,infoFormat:'text/html'});
 const carto=(layers:string):WmsProvider=>({id:'cartociudad',url:'https://www.cartociudad.es/wms-inspire/direcciones-ccpp',layers,sourceId:'F007',credit:'CartoCiudad · IGN y colaboradores · CC BY 4.0',bounds:spain,queryable:true,infoFormat:'application/json'});
 export const orthophotoEditions=ignEditions.orthophoto;
+export const orthophotoBases=orthophotoEditions.filter(edition=>!['infoVuelos','infoExpeditasLIDAR'].includes(edition.id));
+type HistoricalImage={
+  id:string;name:string;group:string;sourceId:string;source:string;credit:string;license:string;period:{from:string;to:string};
+  coverage:string;note:string;bounds:[number,number,number,number];view:[number,number,number];maxzoom:number;
+  raster:{type:'wms';url:string;layer:string}|{type:'tiles';url:string;scheme?:'tms'};sample:string;
+};
+export const historicalImages=historicalImagery.images as HistoricalImage[];
+export const historicalImageArchives=historicalImagery.archives;
+export const historicalImageryRevision=historicalImagery.revision;
+export function historicalImageTiles(image:HistoricalImage){
+  const {raster}=image;
+  if(raster.type==='tiles')return raster;
+  return {url:wmsTile({id:image.id,url:raster.url,layers:raster.layer,sourceId:image.sourceId,
+    credit:image.credit,bounds:image.bounds}),scheme:undefined};
+}
 export const canaryEditions=ignEditions.canary;
 export function canaryCartography(edition:string):WmsProvider{
   return {id:'canary-cartography',url:'https://idecan2.grafcan.es/ServicioWMS/CARTO_EST',layers:edition,
