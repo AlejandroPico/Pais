@@ -1,6 +1,6 @@
 {
   "name": "el-pais-atlas",
-  "version": "0.8.13",
+  "version": "0.8.14",
   "private": true,
   "type": "module",
   "scripts": {
@@ -27,8 +27,10 @@
     "labor:refresh": "python scripts/labor_collect.py --refresh && python scripts/sepe_collect.py --refresh && python scripts/affiliation_collect.py --refresh"
   },
   "dependencies": {
+    "geotiff": "3.0.5",
     "lucide": "0.468.0",
-    "maplibre-gl": "6.16.0"
+    "maplibre-gl": "6.16.0",
+    "proj4": "2.23.0"
   },
   "devDependencies": {
     "@types/geojson": "7946.0.16",

@@ -4,6 +4,7 @@ import cnigHistory from '../registry/cnig-history.json' with {type:'json'};
 import ignEditions from '../registry/ign-territory-editions.json' with {type:'json'};
 import healthGeography from '../registry/health-geography.json' with {type:'json'};
 import historicalImagery from '../datos/territorio/historical-imagery.json' with {type:'json'};
+import ebroImagery from '../datos/territorio/ebro-1927/hojas.json' with {type:'json'};
 
 export type WmsProvider={id:string;url:string;layers:string;styles?:string;tileEndpoint?:string;version?:'1.1.1'|'1.3.0';requestCrs?:string;sourceId:string;credit:string;bounds:[number,number,number,number];queryable?:boolean;infoFormat?:string};
 type LocalProduct={id:string;title:string;sourceId:string;url:string;download:string;count:number;file:string;period:string;
@@ -25,12 +26,22 @@ export const orthophotoEditions=ignEditions.orthophoto;
 export const orthophotoBases=orthophotoEditions.filter(edition=>!['infoVuelos','infoExpeditasLIDAR'].includes(edition.id));
 type HistoricalImage={
   id:string;name:string;group:string;sourceId:string;source:string;credit:string;license:string;period:{from:string;to:string};
-  coverage:string;note:string;bounds:[number,number,number,number];view:[number,number,number];maxzoom:number;
+  coverage:string;note:string;bounds:[number,number,number,number];view:[number,number,number];maxzoom:number;minzoom?:number;dataFile?:string;
   raster:{type:'wms';url:string;layer:string}|{type:'tiles';url:string;scheme?:'tms'};sample:string;
 };
-export const historicalImages=historicalImagery.images as HistoricalImage[];
+const ebroImage:HistoricalImage={
+  id:'flight-ebro-1927',name:'Cuenca del Ebro · Fotoplanos de 1927',group:'Ortofotos históricas y vuelos',
+  sourceId:'F015',source:ebroImagery.source,credit:'Obra derivada de VueloCuencaEbro 1927 · © Confederación Hidrográfica del Ebro · CC BY 4.0 scne.es',
+  license:'CC BY 4.0',period:{from:'1927',to:'1927'},
+  coverage:'49 hojas MTN50 · 15,6 % de la demarcación hidrográfica del Ebro',
+  note:'Mosaico de 49 hojas históricas desde La Rioja hasta el delta. Los originales tienen un píxel de 50 cm y conservan sus huecos y las imprecisiones del vuelo.',
+  bounds:ebroImagery.bounds as HistoricalImage['bounds'],view:ebroImagery.view as HistoricalImage['view'],minzoom:7,maxzoom:18,
+  raster:{type:'tiles',url:'pais-ebro://tiles/{z}/{x}/{y}'},sample:ebroImagery.sheets.find(sheet=>sheet.code==='0383')!.url,
+  dataFile:'territorio/ebro-1927/hojas.json',
+};
+export const historicalImages=[...historicalImagery.images as HistoricalImage[],ebroImage];
 export const historicalImageArchives=historicalImagery.archives;
-export const historicalImageryRevision=historicalImagery.revision;
+export const historicalImageryRevision=ebroImagery.revision;
 export function historicalImageTiles(image:HistoricalImage){
   const {raster}=image;
   if(raster.type==='tiles')return raster;

@@ -63,6 +63,7 @@ for(const image of historicalImages){
     id:'territory:'+image.id,title:image.name,sourceId:image.sourceId,categoryIds:['F01'],
     status:'integrado',url:image.source,coverage:image.coverage,period:image.period,license:image.license,
     notes:image.note,mode:'remote',mapAction:'base:'+image.id,links:{'Muestra verificada':image.sample},
+    ...(image.dataFile?{dataFile:image.dataFile}:{}),
   };
   available.push(product);
   inventory.push({...product,id:'f01-historical-base:'+image.id,

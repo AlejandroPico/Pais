@@ -19,6 +19,11 @@ import './style.css';
 import type {Feature,FeatureCollection,MultiPolygon} from 'geojson';
 
 registerAtlasProtocol();maplibregl.setWorkerUrl(workerUrl);maplibregl.setWorkerCount(2);
+maplibregl.addProtocol('pais-ebro',async(params,abort)=>{
+  const [z,x,y]=new URL(params.url).pathname.slice(1).split('/').map(Number);
+  const {ebroTileImage}=await import('./ebro-cog');
+  return {data:await ebroTileImage(z,x,y,abort.signal)};
+});
 const $=<T extends HTMLElement=HTMLElement>(q:string)=>document.querySelector<T>(q)!;
 const icon=(name:string,cls='')=>`<i data-lucide="${name}" class="${cls}" aria-hidden="true"></i>`;
 const icons=()=>createIcons({icons:{Search,ChevronDown,ChevronRight,X,ArrowUpRight,MapPin,Mountain,Map,Play,Pause,Info,Download,Users,Waves,TrainFront,Route,Footprints,LocateFixed,Eye,SlidersHorizontal,ExternalLink,Database,ChartNoAxesCombined,Github,Wallet,BriefcaseBusiness,HeartHandshake,House,Factory,Landmark,FileCheck,GraduationCap,FlaskConical,HeartPulse,Wheat,Trees,CloudSun,Sailboat,Recycle,Zap,Wifi,Luggage,LibraryBig,Vote,Building2,Shield,Palette,Maximize,Minimize,Ellipsis,Check}});
@@ -414,7 +419,8 @@ function searchPanel(){openDrawer('search','Buscar','<div id="territory-search">
 function style():StyleSpecification{return {version:8,glyphs:'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',sources:{
   ...Object.fromEntries(rasterBases.map(({id,url,maxzoom=19,scheme,credit,history})=>[id,{
     type:'raster',tiles:[history?url!:atlasTileUrl(url!,{scheme,maxzoom})],tileSize:256,maxzoom,attribution:credit??ignCredit,
-    ...(history?{bounds:history.bounds}:{})
+    ...(history?{bounds:history.bounds}:{}),
+    ...(history?.minzoom===undefined?{}:{minzoom:history.minzoom})
   }])),
   dem:{type:'raster-dem',tiles:[atlasTileUrl('https://xyz-mdt.idee.es/1.0.0/raster-dem/{z}/{x}/{y}.png',{size:512,dem:true})],encoding:'mapbox',tileSize:512,minzoom:5,maxzoom:15,attribution:'Modelo de elevaciones © IGN · CC BY 4.0'}
 },layers:[{id:'background',type:'background',paint:{'background-color':'#0b2842'}},...rasterBases.map(({id})=>({id:`base-${id}`,type:'raster' as const,source:id,layout:{visibility:'none' as const},paint:{'raster-fade-duration':150}}))]};}

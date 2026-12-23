@@ -2621,6 +2621,29 @@
       }
     },
     {
+      "id": "territory:flight-ebro-1927",
+      "title": "Cuenca del Ebro · Fotoplanos de 1927",
+      "sourceId": "F015",
+      "categoryIds": [
+        "F01"
+      ],
+      "status": "integrado",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/fotoplano-vuelo-historico-cuenca-ebro",
+      "coverage": "49 hojas MTN50 · 15,6 % de la demarcación hidrográfica del Ebro",
+      "period": {
+        "from": "1927",
+        "to": "1927"
+      },
+      "license": "CC BY 4.0",
+      "notes": "Mosaico de 49 hojas históricas desde La Rioja hasta el delta. Los originales tienen un píxel de 50 cm y conservan sus huecos y las imprecisiones del vuelo.",
+      "mode": "remote",
+      "mapAction": "base:flight-ebro-1927",
+      "links": {
+        "Muestra verificada": "https://ftpcdd.cnig.es/PUBLICACION_CNIG_DATOS_VARIOS/Vuelo_historico_CSHE_1927/Fotoplanos1927/CHE_1927_h50_0383_COG80.tif"
+      },
+      "dataFile": "territorio/ebro-1927/hojas.json"
+    },
+    {
       "title": "Callejero",
       "sourceId": "F004",
       "categoryIds": [
@@ -23866,6 +23889,34 @@
       },
       "review": {
         "implementedProductId": "territory:flight-icgc-1994-1997",
+        "updatedAt": "2026-12-23",
+        "reason": "Imagen verificada desde el origen del visor."
+      }
+    },
+    {
+      "id": "f01-historical-base:flight-ebro-1927",
+      "title": "Cuenca del Ebro · Fotoplanos de 1927",
+      "sourceId": "F015",
+      "categoryIds": [
+        "F01"
+      ],
+      "status": "integrado",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/fotoplano-vuelo-historico-cuenca-ebro",
+      "coverage": "49 hojas MTN50 · 15,6 % de la demarcación hidrográfica del Ebro",
+      "period": {
+        "from": "1927",
+        "to": "1927"
+      },
+      "license": "CC BY 4.0",
+      "notes": "Mosaico de 49 hojas históricas desde La Rioja hasta el delta. Los originales tienen un píxel de 50 cm y conservan sus huecos y las imprecisiones del vuelo.",
+      "mode": "remote",
+      "mapAction": "base:flight-ebro-1927",
+      "links": {
+        "Muestra verificada": "https://ftpcdd.cnig.es/PUBLICACION_CNIG_DATOS_VARIOS/Vuelo_historico_CSHE_1927/Fotoplanos1927/CHE_1927_h50_0383_COG80.tif"
+      },
+      "dataFile": "territorio/ebro-1927/hojas.json",
+      "review": {
+        "implementedProductId": "territory:flight-ebro-1927",
         "updatedAt": "2026-12-23",
         "reason": "Imagen verificada desde el origen del visor."
       }

@@ -75,8 +75,30 @@ test('historical bases resolve to imagery and keep their original coverage and s
     const [west,south,east,north]=image.bounds,[lng,lat]=image.view;
     assert.ok(lng>=west&&lng<=east&&lat>=south&&lat<=north,image.id);
     const tile=historicalImageTiles(image);
-    assert.ok(tile.url.startsWith('https://')&&image.sample.startsWith('https://'));
+    assert.ok((tile.url.startsWith('https://')||tile.url==='pais-ebro://tiles/{z}/{x}/{y}')&&image.sample.startsWith('https://'));
     if(image.raster.type==='wms')assert.equal(new URL(tile.url).searchParams.get('LAYERS'),image.raster.layer);
+  }
+});
+
+test('the Ebro basemap has one verified COG for each of the 49 published sheets',()=>{
+  const ebro=read('datos/territorio/ebro-1927/hojas.json');
+  const image=historicalImages.find(item=>item.id==='flight-ebro-1927');
+  assert.equal(image.dataFile,'territorio/ebro-1927/hojas.json');
+  assert.equal(ebro.crs,'EPSG:25830');
+  assert.equal(ebro.resolutionMeters,.5);
+  assert.equal(ebro.sheetCount,49);
+  assert.equal(ebro.sheets.length,49);
+  assert.equal(new Set(ebro.sheets.map(sheet=>sheet.code)).size,49);
+  assert.equal(new Set(ebro.sheets.map(sheet=>sheet.catalogId)).size,49);
+  for(const sheet of ebro.sheets){
+    const url=new URL(sheet.url);
+    assert.equal(url.origin,'https://ftpcdd.cnig.es');
+    assert.equal(url.search,'');
+    assert.ok(url.pathname.toLowerCase().endsWith(`/che_1927_h50_${sheet.code}_cog80.tif`),sheet.code);
+    assert.match(sheet.sha256,/^[a-f0-9]{64}$/);
+    assert.ok(sheet.bytes>0&&sheet.width>0&&sheet.height>0);
+    const [west,south,east,north]=sheet.bounds,[x,y]=sheet.sample;
+    assert.ok(x>west&&x<east&&y>south&&y<north,sheet.code);
   }
 });
 
